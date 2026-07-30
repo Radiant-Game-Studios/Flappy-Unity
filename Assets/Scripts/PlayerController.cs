@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PlayerController : MonoBehaviour
 {
@@ -25,6 +26,8 @@ public class PlayerController : MonoBehaviour
     private int currentFrame = 0;
     private bool isGameOver = false;
 
+    public Button jumpButton; // не забудьте using UnityEngine.UI;
+
     private void Awake()
     {
         if (Instance == null)
@@ -43,6 +46,8 @@ public class PlayerController : MonoBehaviour
         transform.rotation = Quaternion.identity;
         currentAngle = 0f;
         targetAngle = 0f;
+        if (jumpButton != null)
+            jumpButton.onClick.AddListener(Jump);
     }
 
     private void Update()
@@ -86,6 +91,7 @@ public class PlayerController : MonoBehaviour
 
     public void Jump()
     {
+        Debug.Log("Jump() вызван!");
         if (isGameOver) return;
         // Если игра не начата, но метод вызван (например, по кнопке) - стартуем и прыгаем
         if (!GameManager.Instance.IsGameStarted)

@@ -38,6 +38,9 @@ public class GameManager : MonoBehaviour
 
     public bool IsGameStarted => isGameStarted;
 
+    // Статический флаг, чтобы запомнить, что мы уже стартовали
+    public static bool AutoStart = false;
+
     private void Awake()
     {
         if (Instance == null)
@@ -51,17 +54,33 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        // Начальное состояние: игра не начата, показываем стартовую панель
-        isGameStarted = false;
-        isGameOver = false;
-        startPanel.SetActive(true);
-        gameOverPanel.SetActive(false);
-        score = 0;
-        UpdateScoreUI();
+        // Проверяем флаг
+        if (AutoStart)
+        {
+            // Если игра уже стартовала раньше, запускаем сразу
+            StartGame();
+            // Сбрасываем флаг, чтобы при следующем рестарте он не влиял
+            AutoStart = false;
+        }
+        else
+        {
+            // Показываем стартовую панель
+            startPanel.SetActive(true);
+            gameOverPanel.SetActive(false);
+            isGameStarted = false;
+            isGameOver = false;
+            score = 0;
+            UpdateScoreUI();
+        }
     }
 
     private void Update()
     {
+        if (isGameOver && Input.GetKeyDown(KeyCode.Space))
+        {
+            RestartGame();
+            return;
+        }
         if (!isGameStarted || isGameOver) return;
 
         // Движение фона и земли
@@ -145,6 +164,8 @@ public class GameManager : MonoBehaviour
 
     public void RestartGame()
     {
+        // Устанавливаем флаг, что при следующей загрузке нужно запустить игру сразу
+        AutoStart = true;
         // Перезагружаем текущую сцену
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
