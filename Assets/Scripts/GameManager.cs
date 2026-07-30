@@ -95,7 +95,7 @@ public class GameManager : MonoBehaviour
         foreach (Transform element in elements)
         {
             element.position += Vector3.left * speed * Time.deltaTime;
-            if (element.position.x < -width / 2)
+            if (element.position.x < -width)
             {
                 element.position += Vector3.right * width * 2;
             }
