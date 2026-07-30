@@ -3,7 +3,9 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags: []
+  tags:
+  - Ground
+  - Pipe
   layers:
   - Default
   - TransparentFX
@@ -46,6 +48,9 @@ TagManager:
     locked: 0
   - name: Pipes
     uniqueID: 1001981419
+    locked: 0
+  - name: Bird
+    uniqueID: 3490591611
     locked: 0
   - name: Ground
     uniqueID: 3083365795
