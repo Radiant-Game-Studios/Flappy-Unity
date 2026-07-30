@@ -70,7 +70,7 @@ public class GameManager : MonoBehaviour
             isGameStarted = false;
             isGameOver = false;
             score = 0;
-            UpdateScoreUI();
+            //UpdateScoreUI();
         }
     }
 
@@ -124,6 +124,7 @@ public class GameManager : MonoBehaviour
         startPanel.SetActive(false);
         // Запускаем спавн труб
         StartCoroutine(SpawnPipes());
+        UpdateScoreUI();
     }
 
     private IEnumerator SpawnPipes()
